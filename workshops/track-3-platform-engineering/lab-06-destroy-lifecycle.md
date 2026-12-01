@@ -89,12 +89,13 @@ gh run watch
 
 The workflow:
 
-1. Reads the resource group name from `state.json`
-2. Inventories all resources in the group
-3. Deletes subscription-scoped resources first (role assignments)
-4. Deletes the resource group
-5. Updates `state.json` and `metadata.json` to `destroyed`
-6. Commits the updated state to the repo
+1. Reads the stack name (`deploymentId`) and `stackId` from `state.json`
+2. Runs `az stack sub show` to inventory the stack's managed resources
+3. Runs `az stack sub delete --action-on-unmanage deleteAll` — removes every managed resource across all resource groups and subscription scope (including role assignments) in one call
+4. Updates `state.json` and `metadata.json` to `destroyed`
+5. Commits the updated state to the repo
+
+If the stack is already gone, the workflow records `already-destroyed` and exits cleanly, so re-running is safe.
 
 ## Step 5: Verify Destruction
 
@@ -134,47 +135,26 @@ The deployment directory still exists with the full audit trail — template, se
 
 ### Clean Up Remaining Resources
 
-If you have other workshop resources still deployed:
+For any other Git-Ape deployment, use the `azure-stack-destroy` skill instead of `az group delete`. It deletes the whole Deployment Stack (all resource groups and subscription-scope resources), purges soft-deleted Key Vaults / Cognitive Services, and updates `state.json`. It requires `state.json` under `.azure/deployments/<id>/`.
 
 **Bash / macOS / Linux:**
 
 ```bash
-# List all workshop resource groups
-az group list --query "[?starts_with(name, 'rg-')].name" -o tsv
-
-# Delete each one
-az group delete --name <resource-group-name> --yes --no-wait
+.github/skills/azure-stack-destroy/scripts/destroy-stack.sh --deployment-id deploy-XXXXXXXX-XXXXXX
 ```
 
 **PowerShell / Windows:**
 
 ```powershell
-# List all workshop resource groups
-az group list --query "[?starts_with(name, 'rg-')].name" -o tsv
-
-# Delete each one
-az group delete --name <resource-group-name> --yes --no-wait
+.github/skills/azure-stack-destroy/scripts/destroy-stack.ps1 -DeploymentId deploy-XXXXXXXX-XXXXXX
 ```
+
+The script asks you to type `destroy` to confirm (add `--yes` / `-Yes` to skip). Locally it runs in fast mode by default; add `--wait` / `-Wait` to block until stack cleanup finishes, as CI does. Final status is `destroyed`, `retained-soft-deleted` (purge-protected resources kept), `partially-destroyed`, `destroy-failed`, or `already-destroyed`.
+
+Use `az group delete --name <rg> --yes` only for resource groups created by hand, outside Git-Ape.
 
 ### What's Next?
 
 - **Explore more skills:** Browse the [full skill catalog](https://github.com/Azure/git-ape)
 - **Architecture review:** Ask `@azure-principal-architect` to review any deployment
 - **Contribute:** Open a PR to improve workshop content or add new scenarios
-
-## Step 6: The destroy contract
-
-git-ape-destroy.yml triggers when metadata.json status flips to destroy-requested and the PR merges, OR via manual workflow_dispatch with confirm=destroy. Both require PR review.
-
-## Step 7: What the workflow does
-
-1. Reads state.json for the stack name.
-2. Runs az stack sub show to inventory managed resources.
-3. Runs az stack sub delete --action-on-unmanage deleteAll.
-4. Updates metadata.json status to destroyed; commits back.
-
-The --action-on-unmanage deleteAll flag removes every resource across all RGs, role assignments, policy assignments -- in one call. No orphans.
-
-## Step 8: Idempotency
-
-If the stack is already gone, the workflow records already-destroyed and exits 0. Safe to re-run.
