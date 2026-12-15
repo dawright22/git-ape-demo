@@ -178,3 +178,20 @@ The --action-on-unmanage deleteAll flag removes every resource across all RGs, r
 ## Step 8: Idempotency
 
 If the stack is already gone, the workflow records already-destroyed and exits 0. Safe to re-run.
+
+## Step 9: Local destroy with the `azure-stack-destroy` skill (optional)
+
+The same teardown is available locally, so a local destroy and the CI workflow produce the same result. It requires `.azure/deployments/<id>/state.json`; without it the skill aborts.
+
+```bash
+.github/skills/azure-stack-destroy/scripts/destroy-stack.sh --deployment-id "<your-deployment-id>"
+```
+
+- It prints a destroy plan and asks you to type `destroy` (skip with `--yes`).
+- It runs `az stack sub delete --action-on-unmanage deleteAll --bypass-stack-out-of-sync-error true`, then purges soft-deleted Key Vault / Cognitive Services resources that are not purge-protected.
+- Default is fast mode (~2 min); add `--wait` for the CI-equivalent synchronous delete.
+- Prefer it over `az group delete` for Git-Ape deployments: it covers multiple resource groups and subscription-scope resources, and handles soft-delete purge.
+
+Its counterpart `azure-stack-deploy` creates the stack and writes `state.json`.
+
+> **No Azure?** Read the skill's `SKILL.md` under `.github/skills/azure-stack-destroy/` and walk through the destroy plan; no commands need to run.

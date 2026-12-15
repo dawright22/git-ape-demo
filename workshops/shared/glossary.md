@@ -32,6 +32,7 @@
 | **@azure-policy-advisor** | Assesses ARM templates against Azure Policy frameworks (CIS, NIST). Recommends policy assignments. |
 | **@azure-iac-exporter** | Exports existing Azure resources to ARM templates. Brings live infrastructure under IaC management. |
 | **@git-ape-onboarding** | Sets up OIDC, RBAC, GitHub environments, and secrets for CI/CD pipeline integration. |
+| **@azure-requirements-gatherer** | Sub-agent (not user-invocable) that @git-ape calls to ask guided questions, validate subscription access, and check naming conflicts. Experimental. |
 
 ## Git-Ape Skills
 
@@ -47,4 +48,8 @@
 | `/azure-role-selector` | Recommends least-privilege RBAC roles for identities and resources. |
 | `/azure-policy-advisor` | Assesses templates against compliance frameworks and recommends policies. |
 | `/azure-resource-visualizer` | Generates Mermaid architecture diagrams from deployed resource groups. |
+| `/azure-resource-availability` | Queries live Azure APIs for VM SKU restrictions, runtime/Kubernetes version support, API versions, and quota before generation or deployment. |
+| `/azure-rest-api-reference` | Looks up ARM/REST property schemas, required fields, and latest stable API versions before templates are written. |
+| `/azure-stack-deploy` | Deploys a prepared artifact as a subscription-scoped Azure Deployment Stack and writes `state.json`; matches the CI deploy workflow. |
+| `/azure-stack-destroy` | Deletes a deployment's stack by ID using `state.json` and purges soft-deleted resources; matches the CI destroy workflow. |
 | `/git-ape-onboarding` | Guided setup of OIDC, RBAC, GitHub environments, and secrets. |
