@@ -48,8 +48,8 @@ These are the failure modes that bite attendees BEFORE the workshop content even
 
 | Issue | Solution |
 |-------|----------|
-| `git-ape-plan.yml` fails on PR | Check that OIDC secrets (`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`) are set. Run `/git-ape-onboarding` to verify. |
-| `/deploy` comment doesn't trigger | The PR must be approved first. Approve the PR, then comment `/deploy`. |
+| `git-ape-plan.yml` fails on PR | Check that the OIDC secrets (`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`) and the `AZURE_SUBSCRIPTION_ID` **variable** (not a secret) are set. Run `/git-ape-onboarding` to verify. |
+| `/deploy` comment does nothing | Expected: there is no comment trigger. Approve and merge the PR; `git-ape-deploy.yml` runs on merge to `main`. |
 | Workflow not triggered on PR | Verify the PR modifies files under `.azure/deployments/**/template.json`. |
 | Permission denied on `git push` in workflow | The workflow needs `contents: write` permission. Check the workflow YAML. |
 

@@ -18,7 +18,7 @@
 <rect x="340" y="125" width="120" height="60" rx="12" fill="rgba(255,255,255,0.10)" stroke="rgba(255,255,255,0.25)"/>
 <text x="400" y="148" text-anchor="middle" fill="#FFD700" font-size="13" font-weight="700">Approve</text>
 <text x="400" y="166" text-anchor="middle" fill="#c0cad7" font-size="10">human gate</text>
-<text x="400" y="178" text-anchor="middle" fill="#c0cad7" font-size="9">merge or /deploy</text>
+<text x="400" y="178" text-anchor="middle" fill="#c0cad7" font-size="9">merge to main</text>
 <rect x="490" y="125" width="100" height="60" rx="12" fill="url(#deploy)" stroke="rgba(255,255,255,0.3)"/>
 <text x="540" y="148" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">deploy</text>
 <text x="540" y="166" text-anchor="middle" fill="#d8efce" font-size="10">stack sub</text>

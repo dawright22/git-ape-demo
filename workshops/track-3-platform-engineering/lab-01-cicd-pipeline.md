@@ -155,9 +155,9 @@ Plan posts ONE canonical comment with four sections:
 
 Subsequent pushes update the same comment via HTML marker.
 
-## Step 8: Two ways to deploy
+## Step 8: How deployment is triggered
 
-Merge to main triggers deploy. Alternatively /deploy on an APPROVED PR runs the same workflow. Only approved PRs accept /deploy.
+Merging to `main` is the only trigger: `git-ape-deploy.yml` runs when the merge changes a deployment's `template.json` or `parameters.json`. There is intentionally no `/deploy` comment trigger, because the workflow can't reliably verify a comment author's authorization. Branch protection (PR review and approval) is the gate.
 
 ## Common failures
 
