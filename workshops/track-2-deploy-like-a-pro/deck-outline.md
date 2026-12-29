@@ -6,7 +6,7 @@
 
 ## Slide 1: Git-Ape Architecture
 
-**Headline:** 8 Agents, 33 Skills, 4 Workflows
+**Headline:** 8 Agents, 15 Skills, 4 Workflows
 
 **Content:**
 

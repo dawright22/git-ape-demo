@@ -11,7 +11,7 @@
 **Content (4 workflows):**
 
 1. `git-ape-plan.yml` — Validates template on PR, posts plan as comment
-2. `git-ape-deploy.yml` — Deploys on merge to main (or `/deploy` comment)
+2. `git-ape-deploy.yml` — Deploys on merge to main
 3. `git-ape-destroy.yml` — Tears down resources when `metadata.json` → `destroy-requested`
 4. `git-ape-verify.yml` — Manual OIDC/RBAC verification
 

@@ -539,11 +539,11 @@ style: |
 ---
 
 <!-- _class: gradient -->
-<!-- Speaker notes (Slide 2 - Architecture). Git-Ape is not one model with one prompt. It is an orchestrated system of eight specialised agents. The orchestrator at the top coordinates the pipeline. Sub-agents do the heavy lifting (Requirements Gatherer, Template Generator, Resource Deployer). Advisory agents review templates (Principal Architect for the Well-Architected Framework, Policy Advisor for CIS and NIST). Utility agents handle peripheral tasks like IaC export and onboarding. Each agent invokes one or more of the 33 skills at the right moment of the pipeline. Emphasise that this is what makes Git-Ape produce trustworthy templates rather than plausible-looking ones. -->
+<!-- Speaker notes (Slide 2 - Architecture). Git-Ape is not one model with one prompt. It is an orchestrated system of eight specialised agents. The orchestrator at the top coordinates the pipeline. Sub-agents do the heavy lifting (Requirements Gatherer, Template Generator, Resource Deployer). Advisory agents review templates (Principal Architect for the Well-Architected Framework, Policy Advisor for CIS and NIST). Utility agents handle peripheral tasks like IaC export and onboarding. Each agent invokes one or more of the 15 skills at the right moment of the pipeline. Emphasise that this is what makes Git-Ape produce trustworthy templates rather than plausible-looking ones. -->
 
 # Git-Ape Architecture
 
-## 8 agents, 33 skills, 4 workflows
+## 8 agents, 15 skills, 4 workflows
 
 <div class="columns">
 <div>
@@ -561,7 +561,7 @@ style: |
 
 ### Agent topology
 
-<img src="../shared/img/agents-t2.svg" alt="Agent architecture: orchestrator fans out to sub-agents, advisory agents, and utility agents; all draw on 33 shared skills and 4 workflows" style="width:100%;height:auto;display:block;" />
+<img src="../shared/img/agents-t2.svg" alt="Agent architecture: orchestrator fans out to sub-agents, advisory agents, and utility agents; all draw on 15 shared skills and 4 workflows" style="width:100%;height:auto;display:block;" />
 
 </div>
 </div>

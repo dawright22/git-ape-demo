@@ -155,7 +155,7 @@ Watch as the agent:
 - Configures OIDC federated credentials (main branch + pull requests + environment)
 - Assigns RBAC roles on your subscription
 - Creates GitHub environments (`azure-deploy`, `azure-destroy`)
-- Sets GitHub secrets (`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`)
+- Sets GitHub secrets (`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`) and the `AZURE_SUBSCRIPTION_ID` variable
 - **Scaffolds the Git-Ape workflow files** (`git-ape-plan.yml`,
   `-deploy.yml`, `-destroy.yml`, `-verify.yml`, `-drift.{md,lock.yml}`)
   and `.github/copilot-instructions.md` into your working copy
@@ -183,7 +183,8 @@ gh workflow run git-ape-verify.yml
 | **OIDC federated credential** | Trust relationship: GitHub can exchange tokens with Azure without secrets |
 | **RBAC role assignment** | The app registration has Contributor access to your subscription |
 | **GitHub environments** | `azure-deploy` and `azure-destroy` with protection rules |
-| **GitHub secrets** | Client ID, Tenant ID, Subscription ID (identifiers, not passwords) |
+| **GitHub secrets** | Client ID and Tenant ID (identifiers, not passwords) |
+| **GitHub variable** | `AZURE_SUBSCRIPTION_ID`, which the workflows read via `vars.`, so don't store it as a secret |
 | **Workflow files** | `git-ape-plan/deploy/destroy/verify` plus `drift.{md,lock.yml}` scaffolded into `.github/workflows/` (unstaged) |
 | **Deployment standards** | `.github/copilot-instructions.md` scaffolded so every Git-Ape agent shares the same guardrails |
 

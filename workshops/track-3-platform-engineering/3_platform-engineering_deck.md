@@ -539,7 +539,7 @@ style: |
 ---
 
 <!-- _class: gradient -->
-<!-- Speaker notes (Slide 2 - CI/CD). Four GitHub Actions workflows. git-ape-plan runs on every PR with a template change - it validates the template, runs what-if, and posts the plan as an idempotent PR comment that updates on each push. git-ape-deploy runs on merge to main or on a slash-deploy comment on an approved PR - it deploys as an Azure Deployment Stack with action-on-unmanage set to deleteAll, runs integration tests, and commits state.json back to the repo. git-ape-destroy runs when metadata.json status flips to destroy-requested. git-ape-verify is a manual workflow for checking OIDC and RBAC configuration. All four use OIDC federated identity - zero stored secrets, no AZURE_CREDENTIALS secret in the repo. -->
+<!-- Speaker notes (Slide 2 - CI/CD). Four GitHub Actions workflows. git-ape-plan runs on every PR with a template change - it validates the template, runs what-if, and posts the plan as an idempotent PR comment that updates on each push. git-ape-deploy runs only on merge to main (there is intentionally no comment trigger) - it deploys as an Azure Deployment Stack with action-on-unmanage set to deleteAll, runs integration tests, and commits state.json back to the repo. git-ape-destroy runs when metadata.json status flips to destroy-requested. git-ape-verify is a manual workflow for checking OIDC and RBAC configuration. All four use OIDC federated identity - zero stored secrets, no AZURE_CREDENTIALS secret in the repo. -->
 
 # CI/CD Architecture
 
@@ -551,7 +551,7 @@ style: |
 ### Four GitHub Actions workflows
 
 1. `git-ape-plan.yml` - validates PR, posts plan as comment
-2. `git-ape-deploy.yml` - deploys on merge or `/deploy`
+2. `git-ape-deploy.yml` - deploys on merge to `main`
 3. `git-ape-destroy.yml` - tears down when `metadata.json` flips to `destroy-requested`
 4. `git-ape-verify.yml` - manual OIDC / RBAC check
 

@@ -52,6 +52,7 @@ Attendees often conflate Entra App Registration, Service Principal, and Managed 
    |   secrets:                   |
    |   - AZURE_CLIENT_ID          |
    |   - AZURE_TENANT_ID          |
+   |   variables:                 |
    |   - AZURE_SUBSCRIPTION_ID    |
    |   environments:              |
    |   - azure-deploy             |
@@ -128,6 +129,7 @@ az ad app list --display-name "sp-<project>-<env>" --query "[].{name:displayName
 az ad app federated-credential list --id <APP_OBJECT_ID> -o table
 az role assignment list --assignee-object-id <SP_OBJECT_ID> --all -o table
 gh secret list
+gh variable list
 gh api repos/{owner}/{repo}/environments --jq '.environments[].name'
 ```
 
